@@ -1,6 +1,6 @@
 # Móveis
 
-[![Esteira DevSecOps](https://github.com/melkylop/aga-moveis-site/actions/workflows/security.yml/badge.svg)](https://github.com/melkylop/aga-moveis-site/actions/workflows/security.yml)
+[![Esteira DevSecOps](https://github.com/melkylop/moveis/actions/workflows/security.yml/badge.svg)](https://github.com/melkylop/moveis/actions/workflows/security.yml)
 
 Site de demonstração de uma loja de sofás sob medida. A pessoa escolhe o tecido, vê o sofá ser montado em 3D enquanto rola a página, define a largura com uma fita métrica e envia o pedido pronto pelo WhatsApp.
 
