@@ -1,6 +1,6 @@
-// Configuração do Cloudflare Workers (com Static Assets).
-// Serve o site estático da AGA Móveis a partir da pasta dist/.
-// Documentação: https://developers.cloudflare.com/workers/static-assets/
+// Configuração da Cloudflare Workers (com Static Assets).
+// Publica a pasta dist/, gerada por "npm run build".
+// "name" precisa ser igual ao nome do projeto na Cloudflare: trocar só aqui quebra a publicação.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "aga-moveis-site",

@@ -1,19 +1,10 @@
 {
-  "name": "aga-moveis-site",
-  "version": "1.0.0",
+  "name": "moveis",
+  "version": "2.0.0",
   "private": true,
-  "description": "Site institucional da AGA Móveis — SPA estática React via CDN, JSX pré-compilado.",
+  "description": "Móveis: site de demonstração com um sofá em 3D que a pessoa monta enquanto rola a página.",
   "scripts": {
-    "build": "npm run build:js && npm run build:assets",
-    "build:js": "npx --no-install babel components.jsx -o components.js --presets=@babel/preset-react && npx --no-install babel app.jsx -o app.js --presets=@babel/preset-react",
-    "build:assets": "node scripts/build-assets.mjs",
-    "watch:components": "npx --no-install babel components.jsx -o components.js --presets=@babel/preset-react --watch",
-    "watch:app": "npx --no-install babel app.jsx -o app.js --presets=@babel/preset-react --watch",
+    "build": "node scripts/build-assets.mjs",
     "serve": "python -m http.server 8000"
-  },
-  "devDependencies": {
-    "@babel/cli": "^7.24.0",
-    "@babel/core": "^7.24.0",
-    "@babel/preset-react": "^7.24.0"
   }
 }

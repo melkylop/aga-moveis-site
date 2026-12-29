@@ -1,36 +1,29 @@
 // scripts/build-assets.mjs
-// Copia para dist/ apenas os arquivos que devem ir para produção.
-// Roda depois de "build:js" (que gera app.js e components.js do JSX).
-// Sem dependências externas — usa só APIs nativas do Node.
+// Copia para dist/ apenas os arquivos que vão para o ar.
+// Sem dependências externas: usa só o que já vem no Node.
 
 import { cp, rm, mkdir } from 'node:fs/promises';
 
 const DIST = 'dist';
 
-// Limpa e recria dist/
 await rm(DIST, { recursive: true, force: true });
 await mkdir(DIST, { recursive: true });
 
-// Arquivos individuais (na raiz do projeto)
-const files = [
+const arquivos = [
   'index.html',
-  'styles.css',
-  'app.js',
-  'components.js',
+  'privacidade.html',
+  'mecanica.css',
+  'site.css',
+  'boot.js',
+  'motor.js',
+  'palco.js',
+  'site.js',
+  'sofa.js',
   'favicon.svg',
   'robots.txt',
-  'sitemap.xml',
   '_headers',
 ];
+for (const a of arquivos) await cp(a, `${DIST}/${a}`);
+await cp('img', `${DIST}/img`, { recursive: true });
 
-for (const f of files) {
-  await cp(f, `${DIST}/${f}`);
-}
-
-// Pastas inteiras
-const folders = ['imagens', 'legal'];
-for (const folder of folders) {
-  await cp(folder, `${DIST}/${folder}`, { recursive: true });
-}
-
-console.log(`dist/ pronto · ${files.length} arquivos + ${folders.length} pastas`);
+console.log(`dist/ pronto: ${arquivos.length} arquivos e a pasta de imagens`);

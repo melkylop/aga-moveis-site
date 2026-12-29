@@ -4,31 +4,6 @@
 version: 2
 
 updates:
-  # Pacotes do npm (devDependencies do Babel CLI)
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "08:00"
-      timezone: "America/Manaus"
-    open-pull-requests-limit: 5
-    labels:
-      - "dependencies"
-      - "npm"
-    commit-message:
-      prefix: "deps"
-      include: "scope"
-    # Atualizações de patch e minor são agrupadas em um único PR
-    # (reduz ruído quando várias deps sobem juntas)
-    groups:
-      babel:
-        patterns:
-          - "@babel/*"
-        update-types:
-          - "minor"
-          - "patch"
-
   # GitHub Actions usadas no workflow de segurança
   - package-ecosystem: "github-actions"
     directory: "/"

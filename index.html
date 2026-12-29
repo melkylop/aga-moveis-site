@@ -1,55 +1,211 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="parada">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-
-<!-- Segurança · ver seguranca/SEGURANCA.md e seguranca/headers.exemplo.conf -->
-<!-- CSP estrita: 'unsafe-inline' (style) é exigido pelo React (atributo style={{}}). -->
-<!-- static.cloudflareinsights.com / cloudflareinsights.com: Cloudflare Web Analytics (cookieless). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self';" />
-<meta http-equiv="X-Content-Type-Options" content="nosniff" />
-<meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
-
-<title>AGA Móveis · Estofados, Camas & Conforto</title>
-<meta name="description" content="AGA Móveis · Fábrica de estofados, camas box, colchões e poltronas em Manaus / AM. Sob medida, com produção própria desde 2008." />
-
-<!-- Favicon -->
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
-
-<!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="AGA Móveis" />
-<meta property="og:title" content="AGA Móveis · Estofados, Camas & Conforto" />
-<meta property="og:description" content="Fábrica de estofados, camas box, colchões e poltronas em Manaus / AM. Sob medida, com produção própria desde 2008." />
-<meta property="og:locale" content="pt_BR" />
-<meta property="og:image" content="imagens/produtos/xangai-vinho.jpg" />
-<meta property="og:url" content="https://aga-moveis-site.sandesmelky.workers.dev/" />
-
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="AGA Móveis · Estofados, Camas & Conforto" />
-<meta name="twitter:description" content="Fábrica de estofados, camas box, colchões e poltronas em Manaus / AM. Sob medida, com produção própria desde 2008." />
-<meta name="twitter:image" content="imagens/produtos/xangai-vinho.jpg" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
-
-<!-- Cloudflare Web Analytics (cookieless · LGPD-friendly) -->
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c563d5850898419eafbcf02591629766"}'></script>
-<!-- End Cloudflare Web Analytics -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Móveis | Sofás sob medida</title>
+    <meta name="description" content="Escolha o tecido e a largura e veja o sofá ser montado em 3D. Site de demonstração feito pela Iwakatech.">
+    <meta name="robots" content="noindex">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Móveis">
+    <meta property="og:description" content="Escolha o tecido. A gente faz o sofá.">
+    <meta name="theme-color" content="#6E1622">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script src="boot.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&display=swap">
+    <link rel="stylesheet" href="mecanica.css">
+    <link rel="stylesheet" href="site.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" integrity="sha384-RQrdVij4tV17GVCNldm7ZbzebBRU7iihAQXwoA4F85FcNnzI8ONL7CQz4U/GWj1D" crossorigin="anonymous"></script>
+    <script type="module" src="site.js"></script>
 </head>
 <body>
-  <div id="root"></div>
+    <a class="so-leitor pular" href="#conteudo">Pular para o conteúdo</a>
+    <canvas id="palco" aria-hidden="true"></canvas>
 
-  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+    <header class="menu">
+        <a class="marca" href="#inicio" aria-label="Móveis, início"><em>Móveis</em></a>
+        <button type="button" class="menu-botao" aria-expanded="false" aria-controls="menu-links">Menu</button>
+        <nav id="menu-links" aria-label="Seções">
+            <a href="#processo">Como é feito</a>
+            <a href="#monte">Monte o seu</a>
+            <a href="#produtos">Modelos</a>
+            <a href="#empresa">Como funciona</a>
+            <a href="#contato">Contato</a>
+        </nav>
+        <a class="menu-zap" data-zap href="https://wa.me/5597999038833" target="_blank" rel="noopener">WhatsApp</a>
+    </header>
 
-  <!-- JSX pré-compilado (npm run build) — sem Babel no navegador. -->
-  <script src="components.js"></script>
-  <script src="app.js"></script>
+    <main id="conteudo">
+        <section id="inicio" class="abertura sobre-palco">
+            <div class="abertura-texto">
+                <h1>Escolha o tecido. <br>A gente faz o sofá.</h1>
+                <div class="abertura-lado">
+                    <p>Você define a largura, o tecido e a cor. O sofá nasce do tamanho da sua sala.</p>
+                    <a class="botao" href="#monte">Montar o meu sofá</a>
+                </div>
+            </div>
+            <div class="abertura-foto">
+                <img id="foto-sofa" class="palco-assume" src="img/sofa.webp" srcset="img/sofa-980.webp 980w, img/sofa.webp 1958w" sizes="(max-width: 700px) 150vw, 80vw" width="1958" height="916" alt="Sofá curvo de dois assentos, em veludo, com pés de metal" fetchpriority="high">
+            </div>
+            <fieldset class="panos so-com-js" data-panos="abertura">
+                <legend>Troque o tecido</legend>
+            </fieldset>
+            <p class="nota so-com-js">Imagem criada em 3D. A cor é uma simulação.</p>
+        </section>
+
+        <section id="processo" class="presa processo" style="--altura-da-cena: 520svh">
+            <div class="presa-tela">
+                <h2>Um sofá se faz de dentro para fora</h2>
+                <div class="processo-lugar" id="lugar-processo"></div>
+                <ol class="etapas">
+                    <li><img class="so-parada" src="img/etapa-1.webp" width="1100" height="560" loading="lazy" alt="Estrutura de madeira de um sofá">
+                        <h3>Madeira maciça</h3><p>A estrutura vem primeiro. É ela que aguenta o peso e o uso da família toda.</p></li>
+                    <li><img class="so-parada" src="img/etapa-2.webp" width="1100" height="560" loading="lazy" alt="O mesmo sofá, agora coberto de espuma">
+                        <h3>Espuma de alta densidade</h3><p>Assento, encosto e braços ganham corpo, com espuma feita para o uso diário.</p></li>
+                    <li><img class="so-parada" src="img/etapa-3.webp" width="1100" height="560" loading="lazy" alt="O tecido cobrindo metade do sofá">
+                        <h3>O tecido que você escolheu</h3><p>Aqui, o <span data-nome-tecido>vinho</span>. Quem define tecido, cor e medida é você.</p></li>
+                    <li><img class="so-parada" src="img/etapa-4.webp" width="1100" height="560" loading="lazy" alt="Sofá pronto, com pés de metal">
+                        <h3>Os pés, e está pronto</h3><p>É o último detalhe antes de ele ir para a sua sala.</p></li>
+                </ol>
+                <p class="nota">Ilustração. A montagem muda conforme o modelo.</p>
+            </div>
+        </section>
+
+        <section id="monte" class="monte sobre-palco">
+            <div class="monte-palco">
+                <div class="monte-lugar" id="lugar-monte"><img class="so-parada" id="foto-monte" src="img/monte-vinho.webp" width="1200" height="620" loading="lazy" alt="Sofá em veludo, visto de frente"></div>
+                <div class="fita" aria-hidden="true"><span class="fita-ponta"></span></div>
+            </div>
+            <form class="monte-painel" id="pedido">
+                <h2>Monte o seu</h2>
+                <div class="campo so-com-js">
+                    <div class="campo-topo"><label for="largura">Largura</label><output for="largura" id="largura-valor">2,20 m</output></div>
+                    <input type="range" id="largura" min="160" max="320" step="5" value="220">
+                </div>
+                <fieldset class="panos campo so-com-js" data-panos="monte"><legend>Tecido</legend></fieldset>
+                <div class="recado">
+                    <p class="recado-titulo">A mensagem que a gente recebe</p>
+                    <p id="recado">Olá! Montei um sofá no site de demonstração.</p>
+                </div>
+                <a class="botao botao-cheio" id="enviar" href="https://wa.me/5597999038833?text=Ol%C3%A1!%20Montei%20um%20sof%C3%A1%20no%20site%20de%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+                <p class="nota">Demonstração: a mensagem vai para a Iwakatech, que fez este site.</p>
+            </form>
+        </section>
+
+        <section id="produtos" class="modelos opaca" aria-labelledby="t-modelos">
+            <div class="modelos-topo coluna">
+                <h2 id="t-modelos" data-titulo>Um sofá, seis jeitos</h2>
+                <div class="setas so-com-js">
+                    <button type="button" data-passa="-1" aria-label="Modelo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+                    <button type="button" data-passa="1" aria-label="Próximo modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+                </div>
+            </div>
+            <div class="vitrine" tabindex="0" role="region" aria-label="Modelos, role para o lado">
+                <article style="--chao:#6E1622">
+                    <header><h3>Vinho</h3><p>2,20 m, dois assentos</p></header>
+                    <img src="img/m-vinho.webp" width="1180" height="620" alt="Sofá em veludo vinho, com 2,20 m, dois assentos" loading="lazy">
+                    <footer><p>Para ser a peça que todo mundo nota quando entra.</p><a class="so-com-js" href="#monte" data-monta="vinho" data-largura="220">Começar por este</a></footer>
+                </article>
+                <article style="--chao:#123753">
+                    <header><h3>Azul-marinho</h3><p>2,90 m, três assentos</p></header>
+                    <img src="img/m-azul.webp" width="1180" height="620" alt="Sofá em veludo azul-marinho, com 2,90 m, três assentos" loading="lazy">
+                    <footer><p>Comprido, para a parede principal da sala.</p><a class="so-com-js" href="#monte" data-monta="azul" data-largura="290">Começar por este</a></footer>
+                </article>
+                <article style="--chao:#34371B">
+                    <header><h3>Verde-militar</h3><p>1,60 m, dois assentos</p></header>
+                    <img src="img/m-verde.webp" width="1180" height="620" alt="Sofá em veludo verde-militar, com 1,60 m, dois assentos" loading="lazy">
+                    <footer><p>O menor de todos. Cabe onde os outros não cabem.</p><a class="so-com-js" href="#monte" data-monta="verde" data-largura="160">Começar por este</a></footer>
+                </article>
+                <article style="--chao:#584A3E">
+                    <header><h3>Castor</h3><p>3,20 m, três assentos</p></header>
+                    <img src="img/m-castor.webp" width="1180" height="620" alt="Sofá em veludo castor, com 3,20 m, três assentos" loading="lazy">
+                    <footer><p>O maior de todos, para receber a família inteira.</p><a class="so-com-js" href="#monte" data-monta="castor" data-largura="320">Começar por este</a></footer>
+                </article>
+                <article style="--chao:#352A1B">
+                    <header><h3>Tabaco</h3><p>2,70 m, três assentos</p></header>
+                    <img src="img/m-tabaco.webp" width="1180" height="620" alt="Sofá em veludo tabaco, com 2,70 m, três assentos" loading="lazy">
+                    <footer><p>Escuro e discreto, bom para sala de cinema.</p><a class="so-com-js" href="#monte" data-monta="tabaco" data-largura="270">Começar por este</a></footer>
+                </article>
+                <article style="--chao:#82433A">
+                    <header><h3>Salmão</h3><p>1,80 m, dois assentos</p></header>
+                    <img src="img/m-salmao.webp" width="1180" height="620" alt="Sofá em veludo salmão, com 1,80 m, dois assentos" loading="lazy">
+                    <footer><p>Compacto e claro, para apartamento pequeno.</p><a class="so-com-js" href="#monte" data-monta="salmao" data-largura="180">Começar por este</a></footer>
+                </article>
+            </div>
+        </section>
+
+        <section id="empresa" class="fabrica opaca">
+            <div class="coluna">
+                <div class="fabrica-topo">
+                    <h2 data-titulo>Você acompanha do começo ao fim</h2>
+                    <p>Nenhuma medida é padrão. O sofá começa numa conversa e só fica pronto quando está no lugar.</p>
+                </div>
+                <ol class="passos">
+                    <li><h3>Conversa</h3><p>Você conta o que quer pelo WhatsApp.</p></li>
+                    <li><h3>Tecido e medidas</h3><p>Escolhemos juntos tecido, cor e tamanho.</p></li>
+                    <li><h3>Orçamento</h3><p>Você recebe o preço antes de decidir.</p></li>
+                    <li><h3>Produção</h3><p>Madeira, espuma e tecido, nessa ordem.</p></li>
+                    <li><h3>Entrega e montagem</h3><p>Ele chega montado na sua sala.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="contato" class="contato sobre-palco">
+            <div class="contato-texto">
+                <h2>Este é o seu. <br><span id="resumo">Sob medida, no tecido que você escolher.</span></h2>
+                <a class="botao" id="enviar-fim" data-zap href="https://wa.me/5597999038833" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+            </div>
+            <div class="contato-lugar" id="lugar-contato"><img class="so-parada" src="img/monte-vinho.webp" width="1200" height="620" loading="lazy" alt="" id="foto-contato"></div>
+            <dl class="contato-dados so-com-js">
+                <div><dt>Largura</dt><dd data-ficha="largura"></dd></div>
+                <div><dt>Tecido</dt><dd data-ficha="tecido"></dd></div>
+                <div><dt>Assentos</dt><dd data-ficha="assentos"></dd></div>
+            </dl>
+        </section>
+    </main>
+
+    <footer class="rodape opaca">
+        <div class="coluna">
+            <div class="rodape-casa">
+                <div>
+                    <a class="marca" href="#inicio" aria-label="Móveis, voltar ao início"><em>Móveis</em></a>
+                    <p>Este site é uma demonstração. A loja não existe, e os sofás são imagens criadas em 3D.</p>
+                </div>
+                <nav aria-label="Seções, no rodapé">
+                    <a href="#processo">Como é feito</a>
+                    <a href="#monte">Monte o seu</a>
+                    <a href="#produtos">Modelos</a>
+                    <a href="#empresa">Como funciona</a>
+                    <a href="#contato">Contato</a>
+                </nav>
+            </div>
+            <div class="feito">
+                <p class="etiqueta"><span>Site feito pela</span> <strong>Iwakatech</strong></p>
+                <div class="feito-texto">
+                    <p>Quer um site assim para a sua empresa?</p>
+                    <p><a href="https://wa.me/5597999038833?text=Oi!%20Vi%20o%20site%20de%20demonstra%C3%A7%C3%A3o%20dos%20sof%C3%A1s%20e%20quero%20um%20site%20para%20a%20minha%20empresa." target="_blank" rel="noopener">(97) 99903-8833</a> <a href="https://melkylop.github.io/" target="_blank" rel="noopener">Ver outros trabalhos</a></p>
+                </div>
+                <p class="redondos">
+                    <a class="r-zap" href="https://wa.me/5597999038833?text=Oi!%20Vi%20o%20site%20de%20demonstra%C3%A7%C3%A3o%20dos%20sof%C3%A1s%20e%20quero%20um%20site%20para%20a%20minha%20empresa." target="_blank" rel="noopener" aria-label="Falar com a Iwakatech pelo WhatsApp"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path id="i-zap" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zap"/></svg></span></a>
+                    <a class="r-in" href="https://www.linkedin.com/in/melkylop/" target="_blank" rel="noopener" aria-label="Falar com a Iwakatech pelo LinkedIn"><span><svg viewBox="0 .5 24 24" aria-hidden="true"><path id="i-in" d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM5 8H0v16h5V8zm7.982 0H8.014v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0V24H24V13.869c0-7.88-8.922-7.593-11.018-3.714V8z"/></svg><svg viewBox="0 .5 24 24" aria-hidden="true"><use href="#i-in"/></svg></span></a>
+                </p>
+            </div>
+            <div class="rodape-fim">
+                <span>© 2026 Iwakatech</span>
+                <span class="rodape-links"><a href="privacidade.html">Privacidade</a></span>
+                <span>Site de demonstração</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="aviso" role="region" aria-label="Aviso de privacidade" hidden>
+        <p>Este site não coleta dados seus. Só guarda, no seu navegador, que você já leu este aviso. <a href="privacidade.html">Política de privacidade</a></p>
+        <button type="button">Entendi</button>
+    </div>
 </body>
 </html>

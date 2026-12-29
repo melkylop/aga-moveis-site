@@ -51,8 +51,7 @@ jobs:
 
       - name: Auditar pacotes (falha em high ou critical)
         # --audit-level=high  → ignora low/moderate, falha só em vuln séria
-        # Como o projeto só tem devDependencies (Babel CLI), o impacto em
-        # produção é zero. Mesmo assim, manter a esteira limpa é boa prática.
+        # Hoje o projeto não tem pacotes: o passo fica para quando entrar algum.
         run: npm audit --audit-level=high
 
   # ---------------------------------------------------------------------------
@@ -95,9 +94,7 @@ jobs:
             --sarif --output=semgrep.sarif \
             --exclude=node_modules \
             --exclude=uploads \
-            --exclude=imagens \
-            --exclude=app.js \
-            --exclude=components.js
+            --exclude=img
 
       - name: Upload do relatório SARIF (aparece em Security → Code scanning)
         if: always()

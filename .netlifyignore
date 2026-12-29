@@ -4,14 +4,9 @@ AGENTS.md
 README.md
 COMO-RODAR.md
 .gitignore
-testes/
 seguranca/
 uploads/
-legal/LGPD.md
 # Dev-only (build pipeline)
 node_modules/
 package.json
 package-lock.json
-# Fontes JSX — usar os .js já compilados
-app.jsx
-components.jsx

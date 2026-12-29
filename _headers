@@ -1,6 +1,5 @@
-# Headers HTTP de segurança · Netlify / Cloudflare Pages
-# Aplicado automaticamente em todas as respostas.
-# Referência: seguranca/SEGURANCA.md e seguranca/headers.exemplo.conf
+# Travas de segurança aplicadas pela Cloudflare em todas as respostas.
+# Explicação de cada uma: seguranca/SEGURANCA.md
 
 /*
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
@@ -8,4 +7,4 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://unpkg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self';
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/gsap@3.15.1/ https://cdn.jsdelivr.net/npm/lenis@1.3.32/ https://cdn.jsdelivr.net/npm/three@0.188.0/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self';

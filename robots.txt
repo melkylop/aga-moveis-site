@@ -1,9 +1,2 @@
 User-agent: *
 Allow: /
-Disallow: /testes/
-Disallow: /seguranca/
-Disallow: /uploads/
-Disallow: /legal/LGPD.md
-Disallow: /AGENTS.md
-
-Sitemap: https://aga-moveis-site.sandesmelky.workers.dev/sitemap.xml
