@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://moveis.sandesmelky.workers.dev/sitemap.xml

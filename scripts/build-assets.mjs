@@ -21,6 +21,7 @@ const arquivos = [
   'sofa.js',
   'favicon.svg',
   'robots.txt',
+  'sitemap.xml',
   '_headers',
 ];
 for (const a of arquivos) await cp(a, `${DIST}/${a}`);
