@@ -3,7 +3,7 @@
 // "name" precisa ser igual ao nome do projeto na Cloudflare: trocar só aqui quebra a publicação.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "aga-moveis-site",
+  "name": "moveis",
   "compatibility_date": "2026-05-27",
   "assets": {
     "directory": "./dist"

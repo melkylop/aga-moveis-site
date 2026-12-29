@@ -4,7 +4,7 @@
 
 Site de demonstração de uma loja de sofás sob medida. A pessoa escolhe o tecido, vê o sofá ser montado em 3D enquanto rola a página, define a largura com uma fita métrica e envia o pedido pronto pelo WhatsApp.
 
-**No ar:** https://aga-moveis-site.sandesmelky.workers.dev
+**No ar:** https://moveis.sandesmelky.workers.dev
 
 A loja não existe: é um projeto de portfólio de [Melky Sandes](https://melkylop.github.io/), da Iwakatech. O sofá e todas as imagens foram criados em 3D para este site.
 
