@@ -30,3 +30,6 @@ GSAP, ScrollTrigger e Lenis são carregados com `integrity`: se o arquivo mudar,
 ## Esteira
 
 [`security.yml`](../.github/workflows/security.yml) roda a cada envio e toda segunda-feira: npm audit, Semgrep e Gitleaks.
+
+- As ações do GitHub são travadas pelo código exato, com a versão ao lado. O Dependabot sugere a atualização 7 dias depois do lançamento.
+- Um achado do Gitleaks só entra no [`.gitleaksignore`](../.gitleaksignore) depois de conferido, com o motivo escrito. Senha de verdade nunca entra: troque a senha.

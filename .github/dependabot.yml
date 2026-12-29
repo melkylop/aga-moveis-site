@@ -12,6 +12,9 @@ updates:
       day: "monday"
       time: "08:00"
       timezone: "America/Manaus"
+    # Espera 7 dias antes de sugerir uma versão nova: dá tempo de descobrirem uma versão adulterada
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 3
     labels:
       - "dependencies"

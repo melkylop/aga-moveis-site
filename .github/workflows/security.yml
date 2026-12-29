@@ -8,6 +8,9 @@
 #   2. sast          → Semgrep com regras OWASP Top 10 + JS + React
 #   3. secrets       → Gitleaks (chaves/tokens/senhas vazados no histórico)
 #
+# As ações são travadas pelo código exato (SHA): um apelido como "v6" pode passar
+# a apontar para outro programa. O Dependabot atualiza o código e a versão ao lado.
+#
 # Qualquer job que falhar quebra o workflow inteiro — o PR/push é marcado vermelho.
 # Documentação: seguranca/SEGURANCA.md
 
@@ -38,10 +41,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout do código
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Configurar Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '20'
           cache: 'npm'
@@ -63,10 +66,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout do código
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Configurar Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.11'
 
@@ -98,7 +101,7 @@ jobs:
 
       - name: Upload do relatório SARIF (aparece em Security → Code scanning)
         if: always()
-        uses: github/codeql-action/upload-sarif@v4
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         continue-on-error: true
         with:
           sarif_file: semgrep.sarif
@@ -113,7 +116,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout (com histórico completo)
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           # Gitleaks precisa do histórico inteiro para escanear commits antigos.
           fetch-depth: 0
@@ -144,7 +147,7 @@ jobs:
 
       - name: Upload do relatório SARIF (aparece em Security → Code scanning)
         if: always()
-        uses: github/codeql-action/upload-sarif@v4
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         continue-on-error: true
         with:
           sarif_file: gitleaks.sarif
